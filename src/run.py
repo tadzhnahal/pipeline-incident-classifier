@@ -86,3 +86,20 @@ def read_metrics(run_dir, dataset):
         raise ValueError("Evaluation data changed")
 
     return metrics
+
+
+def read_release(release_dir):
+    release_dir = Path(release_dir)
+    metadata = read_json(release_dir / "release.json")
+    validation_path = release_dir / "validation.json"
+
+    if file_hash(validation_path) != metadata["validation_sha256"]:
+        raise ValueError("Release validation report changed")
+
+    if read_json(validation_path)["status"] != "PASS":
+        raise ValueError("Release did not pass validation")
+
+    if model_hashes(release_dir / "model") != metadata["model_hashes"]:
+        raise ValueError("Release model files changed")
+
+    return metadata

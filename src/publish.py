@@ -1,4 +1,5 @@
 import argparse
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -6,7 +7,7 @@ import mlflow
 from mlflow import MlflowClient
 from mlflow.exceptions import MlflowException
 
-from src.run import file_hash, model_hashes, read_json, read_manifest, read_metrics, read_training, write_json
+from src.run import file_hash, model_hashes, read_json, read_manifest, read_metrics, read_release, read_training, write_json
 from src.validate import check_quality
 
 REGISTERED_MODEL_NAME = "pipeline-incident-classifier"
@@ -139,7 +140,33 @@ def register_or_reuse(client, tracking, validation):
     return mlflow.register_model(tracking["model_uri"], REGISTERED_MODEL_NAME, tags=tags)
 
 
-def publish_run(run_dir):
+def export_release(run_dir, publication, releases_dir):
+    run_dir = Path(run_dir)
+    releases_dir = Path(releases_dir)
+    destination = releases_dir / publication["registry_version"]
+
+    if destination.exists():
+        if read_release(destination) != publication:
+            raise ValueError("Existing release metadata mismatch")
+        return destination
+
+    releases_dir.mkdir(parents=True, exist_ok=True)
+
+    with TemporaryDirectory(dir=releases_dir) as temp_dir:
+        staged = Path(temp_dir) / "release"
+        staged.mkdir()
+
+        shutil.copytree(run_dir / "model", staged / "model")
+        shutil.copyfile(run_dir / "validation.json", staged / "validation.json")
+        write_json(staged / "release.json", publication)
+
+        read_release(staged)
+        staged.rename(destination)
+
+    return destination
+
+
+def publish_run(run_dir, releases_dir="releases"):
     run_dir = Path(run_dir)
     manifest, training, tracking, validation = read_validated_run(run_dir)
     client, run = verify_tracking(tracking, training, validation)
@@ -186,22 +213,25 @@ def publish_run(run_dir):
         write_json(temporary, result)
         temporary.replace(output)
 
+    export_release(run_dir, result, releases_dir)
     return result
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-dir", required=True)
+    parser.add_argument("--releases-dir", default="releases")
     args = parser.parse_args()
 
     try:
-        result = publish_run(args.run_dir)
+        result = publish_run(args.run_dir, args.releases_dir)
     except (OSError, ValueError, KeyError, TypeError, MlflowException) as exc:
         print("Publication blocked:", exc)
         return 1
 
     print("Published model:", result["registry_uri"])
     print("MLflow run ID:", result["mlflow_run_id"])
+    print("Release directory:", Path(args.releases_dir) / result["registry_version"])
     return 0
 
 

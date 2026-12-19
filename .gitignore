@@ -13,3 +13,5 @@ airflow_home/
 *.db
 
 runs/
+
+releases/

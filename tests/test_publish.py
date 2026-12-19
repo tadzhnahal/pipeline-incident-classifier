@@ -75,3 +75,48 @@ def test_block_publication(tmp_path, monkeypatch):
 
     verify.assert_not_called()
     assert not (tmp_path / "publication.json").exists()
+
+
+def make_publication(tmp_path):
+    from src.run import file_hash, model_hashes
+
+    run_dir = tmp_path / "run"
+    model_dir = run_dir / "model"
+    model_dir.mkdir(parents=True)
+
+    (model_dir / "model.skops").write_bytes(b"test model")
+    validation_path = run_dir / "validation.json"
+    validation_path.write_text(json.dumps({"status": "PASS"}))
+
+    publication = {
+        "registry_version": "1",
+        "model_hashes": model_hashes(model_dir),
+        "validation_sha256": file_hash(validation_path)
+    }
+
+    return run_dir, publication
+
+
+def test_export_release(tmp_path):
+    from src.publish import export_release
+    from src.run import read_release
+
+    run_dir, publication = make_publication(tmp_path)
+
+    release = export_release(run_dir, publication, tmp_path / "releases")
+
+    assert read_release(release) == publication
+    assert export_release(run_dir, publication, tmp_path / "releases") == release
+
+
+def test_changed_release(tmp_path):
+    from src.publish import export_release
+    from src.run import read_release
+
+    run_dir, publication = make_publication(tmp_path)
+
+    release = export_release(run_dir, publication, tmp_path / "releases")
+    (release / "model/model.skops").write_bytes(b"changed model")
+
+    with pytest.raises(ValueError, match="Release model files changed"):
+        read_release(release)
