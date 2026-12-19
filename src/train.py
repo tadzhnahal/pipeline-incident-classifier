@@ -1,7 +1,4 @@
 import argparse
-import json
-import platform
-from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
@@ -10,43 +7,15 @@ from mlflow.models import infer_signature
 
 from src.data import read_dataset
 from src.models import build_baseline, build_candidate, build_dummy
-from src.prepare import file_hash, git_value
-
-
-def read_manifest(run_dir):
-    run_dir = Path(run_dir)
-    manifest = json.loads((run_dir / "manifest.json").read_text())
-
-    for name, checksum in manifest["output_hashes"].items():
-        if file_hash(run_dir / "prepared" / name) != checksum:
-            raise ValueError(f"Prepared file changed: {name}")
-
-    return manifest
-
-
-def model_hashes(model_dir):
-    return {
-        str(path.relative_to(model_dir)): file_hash(path)
-        for path in sorted(model_dir.rglob("*")) if path.is_file()
-    }
+from src.run import check_code, check_environment, file_hash, model_hashes, read_manifest, write_json
 
 
 def train_model(run_dir, model_name, allow_dirty=False):
     run_dir = Path(run_dir)
     manifest = read_manifest(run_dir)
 
-    if manifest["git_commit"] != git_value("rev-parse", "HEAD"):
-        raise ValueError("Code changed after preparation")
-
-    if not allow_dirty and (manifest["git_dirty"] or git_value("status", "--porcelain")):
-        raise ValueError("Commit changes before training")
-
-    if manifest["python_version"] != platform.python_version():
-        raise ValueError("Python version changed")
-
-    for name, installed_version in manifest["libraries"].items():
-        if version(name) != installed_version:
-            raise ValueError(f"Library version changed: {name}")
+    check_code(manifest, "training", allow_dirty)
+    check_environment(manifest)
 
     builders = {"baseline": build_baseline, "candidate": build_candidate, "dummy": build_dummy}
     model_dir = run_dir / "model"
@@ -91,7 +60,7 @@ def train_model(run_dir, model_name, allow_dirty=False):
         "model_hashes": model_hashes(model_dir)
     }
 
-    (run_dir / "training.json").write_text(json.dumps(result, indent=4) + "\n")
+    write_json(run_dir / "training.json", result)
     return result
 
 

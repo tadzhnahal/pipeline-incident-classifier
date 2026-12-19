@@ -1,13 +1,11 @@
 import argparse
-import json
+import math
 from pathlib import Path
 
-from src.eval_data import read_eval
-from src.prepare import file_hash, git_value
-from src.train import read_manifest, model_hashes
-import math
-
 import mlflow
+
+from src.data import read_eval
+from src.run import check_code, file_hash, read_json, read_manifest, read_metrics, read_training, write_json
 
 
 def check_quality(metrics, gate):
@@ -72,11 +70,7 @@ def validate_run(run_dir):
 
     manifest = read_manifest(run_dir)
 
-    if manifest["git_commit"] != git_value("rev-parse", "HEAD"):
-        raise ValueError("Code changed after preparation")
-
-    if manifest["git_dirty"] or git_value("status", "--porcelain"):
-        raise ValueError("Commit changes before validation")
+    check_code(manifest, "validation")
 
     training_path = run_dir / "training.json"
     metrics_path = run_dir / "metrics.json"
@@ -84,35 +78,21 @@ def validate_run(run_dir):
     gate_path = run_dir / "prepared/quality_gate.json"
     eval_path = run_dir / "prepared/cases.jsonl"
 
-    training = json.loads(training_path.read_text())
-    metrics = json.loads(metrics_path.read_text())
-    gate = json.loads(gate_path.read_text())
+    gate = read_json(gate_path)
 
     if file_hash(gate_path) != file_hash("configs/quality_gate.json"):
         raise ValueError("Quality gate configuration changed")
 
     read_eval(eval_path, gate)
 
-    if training["manifest_sha256"] != file_hash(run_dir / "manifest.json"):
-        raise ValueError("Manifest changed after training")
-
-    if training["model_hashes"] != model_hashes(run_dir / "model"):
-        raise ValueError("Model files changed")
-
-    if metrics["training_sha256"] != file_hash(training_path):
-        raise ValueError("Training metadata changed")
-
-    if metrics["predictions_sha256"] != file_hash(predictions_path):
-        raise ValueError("Predictions changed")
-
-    if metrics["dataset_sha256"] != file_hash(eval_path):
-        raise ValueError("Evaluation dataset changed")
+    training = read_training(run_dir)
+    metrics = read_metrics(run_dir, "eval")
 
     if metrics["model_name"] != training["model_name"]:
         raise ValueError("Model name mismatch")
 
     tracking_path = run_dir / "mlflow.json"
-    tracking = json.loads(tracking_path.read_text())
+    tracking = read_json(tracking_path)
 
     if tracking["experiment_name"] != "pipeline-incident-classifier":
         raise ValueError("Wrong MLflow experiment")
@@ -140,7 +120,7 @@ def validate_run(run_dir):
 
     log_validation(tracking, result)
 
-    output.write_text(json.dumps(result, indent=4) + "\n")
+    write_json(output, result)
     return result
 
 

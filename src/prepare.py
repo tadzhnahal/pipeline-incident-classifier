@@ -1,22 +1,11 @@
 import argparse
-import hashlib
-import json
 import platform
 import shutil
-import subprocess
 from importlib.metadata import version
 from pathlib import Path
 
-from src.data import load_datasets
-from src.eval_data import read_eval, check_eval_overlap
-
-
-def file_hash(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def git_value(*args):
-    return subprocess.check_output(["git", *args], text=True).strip()
+from src.data import load_datasets, read_eval, check_eval_overlap
+from src.run import file_hash, git_value, read_json, write_json
 
 
 def prepare(train_path, dev_path, eval_path, gate_path, run_dir):
@@ -30,7 +19,7 @@ def prepare(train_path, dev_path, eval_path, gate_path, run_dir):
 
     input_hashes = {name: file_hash(path) for name, path in sources.items()}
 
-    gate = json.loads(Path(gate_path).read_text(encoding="utf-8"))
+    gate = read_json(gate_path)
     train, dev = load_datasets(train_path, dev_path)
     cases = read_eval(eval_path, gate)
 
@@ -63,7 +52,7 @@ def prepare(train_path, dev_path, eval_path, gate_path, run_dir):
         "counts": {"train": len(train), "dev": len(dev), "eval": len(cases)}
     }
 
-    (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=4) + "\n")
+    write_json(run_dir / "manifest.json", manifest)
     return manifest
 
 

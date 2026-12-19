@@ -1,5 +1,4 @@
 import argparse
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -7,15 +6,10 @@ import mlflow
 from mlflow import MlflowClient
 from mlflow.exceptions import MlflowException
 
-from src.prepare import file_hash
-from src.train import read_manifest, model_hashes
+from src.run import file_hash, model_hashes, read_json, read_manifest, read_metrics, read_training, write_json
 from src.validate import check_quality
 
 REGISTERED_MODEL_NAME = "pipeline-incident-classifier"
-
-
-def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def read_validated_run(run_dir):
@@ -40,8 +34,8 @@ def read_validated_run(run_dir):
             raise ValueError(f"Hash mismatch: {filename}")
 
     manifest = read_manifest(run_dir)
-    training = read_json(run_dir / "training.json")
-    metrics = read_json(run_dir / "metrics.json")
+    training = read_training(run_dir)
+    metrics = read_metrics(run_dir, "eval")
     tracking = read_json(run_dir / "mlflow.json")
     gate = read_json(run_dir / "prepared/quality_gate.json")
 
@@ -59,9 +53,6 @@ def read_validated_run(run_dir):
     for name, value in quality.items():
         if validation[name] != value:
             raise ValueError("Validation result mismatch")
-
-    if training["model_hashes"] != model_hashes(run_dir / "model"):
-        raise ValueError("Model files changed")
 
     expected = {
         "run_id": manifest["run_id"],
@@ -192,7 +183,7 @@ def publish_run(run_dir):
             raise ValueError("Publication metadata mismatch")
     else:
         temporary = output.with_suffix(".tmp")
-        temporary.write_text(json.dumps(result, indent=4) + "\n")
+        write_json(temporary, result)
         temporary.replace(output)
 
     return result

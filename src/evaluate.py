@@ -1,18 +1,13 @@
 import argparse
-import json
-import platform
-from importlib.metadata import version
 from pathlib import Path
 
 import mlflow.sklearn
 import pandas as pd
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
 
-from src.data import LABELS, read_dataset
+from src.data import LABELS, read_dataset, read_eval
 from src.prediction import InvalidTextError, predict_category
-from src.eval_data import read_eval
-from src.prepare import file_hash, git_value
-from src.train import read_manifest, model_hashes
+from src.run import check_code, check_environment, file_hash, read_json, read_manifest, read_training, write_json
 
 
 def evaluate_cases(model, cases):
@@ -85,30 +80,12 @@ def evaluate_cases(model, cases):
 def evaluate_run(run_dir, dataset="eval", allow_dirty=False):
     run_dir = Path(run_dir)
     manifest = read_manifest(run_dir)
+    check_code(manifest, "evaluation", dataset == "dev" and allow_dirty)
+    check_environment(manifest)
+
+    training = read_training(run_dir)
     training_path = run_dir / "training.json"
-    training = json.loads(training_path.read_text())
     model_dir = run_dir / "model"
-
-    if manifest["git_commit"] != git_value("rev-parse", "HEAD"):
-        raise ValueError("Code changed after preparation")
-
-    dirty = manifest["git_dirty"] or bool(git_value("status", "--porcelain"))
-
-    if dirty and not (dataset == "dev" and allow_dirty):
-        raise ValueError("Commit changes before evaluation")
-
-    if manifest["python_version"] != platform.python_version():
-        raise ValueError("Python version changed")
-
-    for name, installed_version in manifest["libraries"].items():
-        if version(name) != installed_version:
-            raise ValueError(f"Library version changed: {name}")
-
-    if training["manifest_sha256"] != file_hash(run_dir / "manifest.json"):
-        raise ValueError("Manifest changed after training")
-
-    if training["model_hashes"] != model_hashes(model_dir):
-        raise ValueError("Model files changed")
 
     prepared = run_dir / "prepared"
 
@@ -129,7 +106,7 @@ def evaluate_run(run_dir, dataset="eval", allow_dirty=False):
 
     elif dataset == "eval":
         data_path = prepared / "cases.jsonl"
-        gate = json.loads((prepared / "quality_gate.json").read_text())
+        gate = read_json(prepared / "quality_gate.json")
         cases = read_eval(data_path, gate)
 
         metrics_path = run_dir / "metrics.json"
@@ -151,7 +128,7 @@ def evaluate_run(run_dir, dataset="eval", allow_dirty=False):
     metrics["training_sha256"] = file_hash(training_path)
     metrics["predictions_sha256"] = file_hash(predictions_path)
 
-    metrics_path.write_text(json.dumps(metrics, indent=4) + "\n")
+    write_json(metrics_path, metrics)
     return metrics
 
 

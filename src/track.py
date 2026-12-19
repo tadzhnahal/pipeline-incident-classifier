@@ -1,5 +1,4 @@
 import argparse
-import json
 import os
 import shlex
 from pathlib import Path
@@ -8,8 +7,7 @@ from tempfile import TemporaryDirectory
 import mlflow
 
 from src.data import LABELS
-from src.prepare import file_hash, git_value
-from src.train import read_manifest, model_hashes
+from src.run import check_code, file_hash, model_hashes, read_manifest, read_metrics, read_training, write_json
 
 
 def reproduction_commands(run_dir, manifest, model_name, dataset, allow_dirty=False):
@@ -54,36 +52,13 @@ def track_run(run_dir, dataset="eval", allow_dirty=False):
     metrics_path = run_dir / f"{prefix}metrics.json"
     predictions_path = run_dir / f"{prefix}predictions.csv"
 
-    training = json.loads(training_path.read_text())
-    metrics = json.loads(metrics_path.read_text())
+    check_code(manifest, "logging", dataset == "dev" and allow_dirty)
 
-    if manifest["git_commit"] != git_value("rev-parse", "HEAD"):
-        raise ValueError("Code changed after preparation")
-
-    dirty = manifest["git_dirty"] or bool(git_value("status", "--porcelain"))
-
-    if dirty and not (dataset == "dev" and allow_dirty):
-        raise ValueError("Commit changes before logging")
-
-    if training["manifest_sha256"] != file_hash(run_dir / "manifest.json"):
-        raise ValueError("Manifest changed")
-
-    if training["model_hashes"] != model_hashes(run_dir / "model"):
-        raise ValueError("Model files changed")
-
-    if metrics["training_sha256"] != file_hash(training_path):
-        raise ValueError("Training metadata changed")
-
-    if metrics["predictions_sha256"] != file_hash(predictions_path):
-        raise ValueError("Predictions changed")
+    training = read_training(run_dir)
+    metrics = read_metrics(run_dir, dataset)
 
     if metrics["dataset"] != dataset or metrics["model_name"] != training["model_name"]:
         raise ValueError("Evaluation metadata mismatch")
-
-    data_name = "dev.csv" if dataset == "dev" else "cases.jsonl"
-
-    if metrics["dataset_sha256"] != file_hash(run_dir / "prepared" / data_name):
-        raise ValueError("Evaluation data changed")
 
     commands = reproduction_commands(run_dir, manifest, training["model_name"], dataset, allow_dirty)
 
@@ -150,7 +125,7 @@ def track_run(run_dir, dataset="eval", allow_dirty=False):
         "metrics_sha256": file_hash(metrics_path)
     }
 
-    output.write_text(json.dumps(result, indent=4) + "\n")
+    write_json(output, result)
     return result
 
 

@@ -1,6 +1,7 @@
 import pytest
 
-from src.prepare import prepare, file_hash
+from src.prepare import prepare
+from src.run import file_hash
 
 
 def test_prepare(tmp_path):
