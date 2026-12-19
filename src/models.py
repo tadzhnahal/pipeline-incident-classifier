@@ -1,3 +1,4 @@
+from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
@@ -19,3 +20,10 @@ def build_candidate():
     classifier = LogisticRegression(alpha=0.2, max_iter=1000, random_state=42)
 
     return Pipeline([("features", features), ("classifier", classifier)])
+
+
+def build_dummy():
+    vectorizer = CountVectorizer()
+    classifier = DummyClassifier(strategy="most_frequent")
+
+    return Pipeline([("vectorizer", vectorizer), ("classifier", classifier)])

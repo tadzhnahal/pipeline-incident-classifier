@@ -9,7 +9,7 @@ import mlflow.sklearn
 from mlflow.models import infer_signature
 
 from src.data import read_dataset
-from src.models import build_baseline, build_candidate
+from src.models import build_baseline, build_candidate, build_dummy
 from src.prepare import file_hash, git_value
 
 
@@ -48,7 +48,7 @@ def train_model(run_dir, model_name, allow_dirty=False):
         if version(name) != installed_version:
             raise ValueError(f"Library version changed: {name}")
 
-    builders = {"baseline": build_baseline, "candidate": build_candidate}
+    builders = {"baseline": build_baseline, "candidate": build_candidate, "dummy": build_dummy}
     model_dir = run_dir / "model"
 
     if model_dir.exists() or (run_dir / "training.json").exists():
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--run-dir", required=True)
-    parser.add_argument("--model", choices=["baseline", "candidate"], required=True)
+    parser.add_argument("--model", choices=["baseline", "candidate", "dummy"], required=True)
     parser.add_argument("--allow-dirty", action="store_true")
 
     args = parser.parse_args()

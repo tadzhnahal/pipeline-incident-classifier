@@ -6,7 +6,7 @@ from src.train import train_model
 from src.data import LABELS
 
 
-@pytest.mark.parametrize("model_name", ["baseline", "candidate"])
+@pytest.mark.parametrize("model_name", ["baseline", "candidate", "dummy"])
 def test_train(tmp_path, model_name):
     run_dir = tmp_path / model_name
 
