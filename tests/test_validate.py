@@ -47,3 +47,24 @@ def test_gate_fail(gate, metrics, changes):
 
     assert result["status"] == "FAIL"
     assert result["failed_checks"]
+
+
+@pytest.mark.parametrize("status, exit_code", [("PASS", 0), ("FAIL", 1)])
+def test_validation_exit_code(monkeypatch, status, exit_code):
+    from src.validate import main
+
+    def fake_validation(run_dir):
+        return {"status": status, "failed_checks": []}
+
+    monkeypatch.setattr("src.validate.validate_run", fake_validation)
+    monkeypatch.setattr("sys.argv", ["validate", "--run-dir", "unused"])
+
+    assert main() == exit_code
+
+
+def test_validation_missing_run(monkeypatch, tmp_path):
+    from src.validate import main
+
+    monkeypatch.setattr("sys.argv", ["validate", "--run-dir", str(tmp_path)])
+
+    assert main() == 1
