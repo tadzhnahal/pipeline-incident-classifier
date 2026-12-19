@@ -68,3 +68,43 @@ def test_validation_missing_run(monkeypatch, tmp_path):
     monkeypatch.setattr("sys.argv", ["validate", "--run-dir", str(tmp_path)])
 
     assert main() == 1
+
+
+@pytest.mark.parametrize("status, passed", [("PASS", 1), ("FAIL", 0)])
+def test_log_validation(monkeypatch, status, passed):
+    from unittest.mock import Mock
+    from src.validate import log_validation
+
+    client = Mock()
+    run = client.get_run.return_value
+    run.info.experiment_id = "1"
+    run.info.status = "FINISHED"
+    run.data.tags = {
+        "pipeline_run_id": "test-run",
+        "dataset": "eval",
+        "git_commit": "test-commit"
+    }
+
+    log_dict = Mock()
+
+    monkeypatch.setattr("src.validate.mlflow.MlflowClient", lambda: client)
+    monkeypatch.setattr("src.validate.mlflow.set_tracking_uri", Mock())
+    monkeypatch.setattr("src.validate.mlflow.log_dict", log_dict)
+
+    tracking = {
+        "tracking_uri": "http://127.0.0.1:5000",
+        "experiment_id": "1",
+        "run_id": "test-id"
+    }
+
+    result = {
+        "run_id": "test-run",
+        "git_commit": "test-commit",
+        "status": status
+    }
+
+    log_validation(tracking, result)
+
+    log_dict.assert_called_once_with(result, "reports/validation.json", run_id="test-id")
+    client.set_tag.assert_called_once_with("test-id", "quality_gate", status)
+    client.log_metric.assert_called_once_with("test-id", "quality_gate_passed", passed)

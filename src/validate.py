@@ -7,6 +7,8 @@ from src.prepare import file_hash, git_value
 from src.train import read_manifest, model_hashes
 import math
 
+import mlflow
+
 
 def check_quality(metrics, gate):
     score = metrics.get("macro_f1")
@@ -34,6 +36,31 @@ def check_quality(metrics, gate):
         "checks": checks,
         "failed_checks": failed
     }
+
+
+def log_validation(tracking, result):
+    mlflow.set_tracking_uri(tracking["tracking_uri"])
+    client = mlflow.MlflowClient()
+    run_id = tracking["run_id"]
+    run = client.get_run(run_id)
+
+    if run.info.experiment_id != tracking["experiment_id"]:
+        raise ValueError("MLflow experiment mismatch")
+
+    if run.info.status != "FINISHED":
+        raise ValueError("MLflow run is not finished")
+
+    tags = run.data.tags
+
+    if tags.get("pipeline_run_id") != result["run_id"] or tags.get("dataset") != "eval":
+        raise ValueError("MLflow run mismatch")
+
+    if tags.get("git_commit") != result["git_commit"]:
+        raise ValueError("MLflow code version mismatch")
+
+    mlflow.log_dict(result, "reports/validation.json", run_id=run_id)
+    client.set_tag(run_id, "quality_gate", result["status"])
+    client.log_metric(run_id, "quality_gate_passed", int(result["status"] == "PASS"))
 
 
 def validate_run(run_dir):
@@ -84,6 +111,18 @@ def validate_run(run_dir):
     if metrics["model_name"] != training["model_name"]:
         raise ValueError("Model name mismatch")
 
+    tracking_path = run_dir / "mlflow.json"
+    tracking = json.loads(tracking_path.read_text())
+
+    if tracking["experiment_name"] != "pipeline-incident-classifier":
+        raise ValueError("Wrong MLflow experiment")
+
+    if tracking["training_sha256"] != file_hash(training_path):
+        raise ValueError("MLflow training metadata mismatch")
+
+    if tracking["metrics_sha256"] != file_hash(metrics_path):
+        raise ValueError("MLflow metrics mismatch")
+
     result = check_quality(metrics, gate)
 
     result["run_id"] = manifest["run_id"]
@@ -96,6 +135,11 @@ def validate_run(run_dir):
     result["gate_sha256"] = file_hash(gate_path)
     result["eval_sha256"] = file_hash(eval_path)
 
+    result["mlflow_run_id"] = tracking["run_id"]
+    result["mlflow_sha256"] = file_hash(tracking_path)
+
+    log_validation(tracking, result)
+
     output.write_text(json.dumps(result, indent=4) + "\n")
     return result
 
@@ -107,7 +151,7 @@ def main():
 
     try:
         result = validate_run(args.run_dir)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, mlflow.exceptions.MlflowException) as exc:
         print("Validation error:", exc)
         return 1
 
