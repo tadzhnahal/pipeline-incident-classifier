@@ -1,0 +1,7 @@
+{
+    "min_macro_f1": 0.80,
+    "expected_valid_cases": 16,
+    "expected_invalid_cases": 4,
+    "required_invalid_passes": 4,
+    "eval_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f"
+}
