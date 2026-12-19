@@ -63,3 +63,25 @@ def test_model_error():
     assert metrics["valid_processed"] == 0
     assert metrics["invalid_passed"] == 1
     assert results[0]["actual_status"] == 500
+
+
+def test_evaluate_saved_model(tmp_path):
+    from src.prepare import prepare
+    from src.train import train_model
+    from src.evaluate import evaluate_run
+
+    run_dir = tmp_path / "evaluation"
+
+    prepare("data/train.csv", "data/dev.csv", "eval/cases.jsonl",
+            "configs/quality_gate.json", run_dir)
+
+    train_model(run_dir, "candidate", allow_dirty=True)
+    metrics = evaluate_run(run_dir, "dev", allow_dirty=True)
+
+    assert metrics["dataset"] == "dev"
+    assert metrics["valid_processed"] == 40
+    assert (run_dir / "dev_metrics.json").is_file()
+    assert (run_dir / "dev_predictions.csv").is_file()
+
+    with pytest.raises(FileExistsError):
+        evaluate_run(run_dir, "dev", allow_dirty=True)
