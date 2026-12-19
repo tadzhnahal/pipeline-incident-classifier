@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import shlex
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -9,6 +10,34 @@ import mlflow
 from src.data import LABELS
 from src.prepare import file_hash, git_value
 from src.train import read_manifest, model_hashes
+
+
+def reproduction_commands(run_dir, manifest, model_name, dataset, allow_dirty=False):
+    run_dir = str(run_dir)
+    sources = manifest["sources"]
+
+    commands = {
+        "prepare": [
+            "python", "-m", "src.prepare",
+            "--train", sources["train.csv"],
+            "--dev", sources["dev.csv"],
+            "--eval-file", sources["cases.jsonl"],
+            "--gate", sources["quality_gate.json"],
+            "--run-dir", run_dir
+        ],
+        "train": ["python", "-m", "src.train", "--run-dir", run_dir, "--model", model_name],
+        "evaluate": ["python", "-m", "src.evaluate", "--run-dir", run_dir, "--dataset", dataset],
+        "track": ["python", "-m", "src.track", "--run-dir", run_dir, "--dataset", dataset]
+    }
+
+    if dataset == "eval":
+        commands["validate"] = ["python", "-m", "src.validate", "--run-dir", run_dir]
+
+    if allow_dirty:
+        for name in ["train", "evaluate", "track"]:
+            commands[name].append("--allow-dirty")
+
+    return {name: shlex.join(args) for name, args in commands.items()}
 
 
 def track_run(run_dir, dataset="eval", allow_dirty=False):
@@ -56,6 +85,8 @@ def track_run(run_dir, dataset="eval", allow_dirty=False):
     if metrics["dataset_sha256"] != file_hash(run_dir / "prepared" / data_name):
         raise ValueError("Evaluation data changed")
 
+    commands = reproduction_commands(run_dir, manifest, training["model_name"], dataset, allow_dirty)
+
     tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
     experiment_name = "pipeline-incident-classifier"
 
@@ -95,6 +126,7 @@ def track_run(run_dir, dataset="eval", allow_dirty=False):
                      run_dir / "prepared/quality_gate.json", run_dir / "prepared/requirements.txt"]:
             mlflow.log_artifact(str(path), artifact_path="reports")
 
+        mlflow.log_dict(commands, "reports/commands.json")
         mlflow.log_artifacts(str(run_dir / "model"), artifact_path="model")
 
         run_id = run.info.run_id
@@ -113,6 +145,7 @@ def track_run(run_dir, dataset="eval", allow_dirty=False):
         "experiment_name": experiment_name,
         "run_id": run_id,
         "model_uri": model_uri,
+        "commands": commands,
         "training_sha256": file_hash(training_path),
         "metrics_sha256": file_hash(metrics_path)
     }
