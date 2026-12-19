@@ -11,3 +11,5 @@ mlruns/
 mlartifacts/
 airflow_home/
 *.db
+
+runs/
