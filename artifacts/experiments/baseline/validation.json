@@ -1,0 +1,26 @@
+{
+    "status": "PASS",
+    "macro_f1": 0.8785714285714286,
+    "min_macro_f1": 0.8,
+    "checks": {
+        "dataset": true,
+        "eval_hash": true,
+        "macro_f1": true,
+        "valid_count": true,
+        "valid_processed": true,
+        "invalid_count": true,
+        "invalid_passed": true
+    },
+    "failed_checks": [],
+    "run_id": "baseline-20261219-151136",
+    "model_name": "baseline",
+    "git_commit": "f60740fe59baa1465af109c78385cf2d82e05a45",
+    "manifest_sha256": "cd2b05d3ee1eb37fe53b4d0e4a54f2f858ce6b0f743c8ee9a55e6b9df36d9cdd",
+    "training_sha256": "8eb02337bef1194f6091357935315c6f371b182fe71cae42c6266f30ad18f085",
+    "metrics_sha256": "f92f92c267a914f61d3b758f2f5f85af67f6bdbd7799d5752a02f5049cea362e",
+    "predictions_sha256": "7537be6bbf32db609e9ccfcd46592ce5a6c0e4d2b3bcd92150adcd953232282f",
+    "gate_sha256": "190416fdb4c5bde7b9117ac498daada62e6121fd8d34a4b34fdcca737e61c650",
+    "eval_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+    "mlflow_run_id": "0cafd8d348474f0eb0ddaa149b867310",
+    "mlflow_sha256": "16709764c5c6f39df4a1090dc174f24b96c9dda2cc8e6df9d3520c416da50247"
+}

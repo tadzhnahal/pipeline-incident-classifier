@@ -1,0 +1,26 @@
+{
+    "status": "PASS",
+    "macro_f1": 0.9365079365079365,
+    "min_macro_f1": 0.8,
+    "checks": {
+        "dataset": true,
+        "eval_hash": true,
+        "macro_f1": true,
+        "valid_count": true,
+        "valid_processed": true,
+        "invalid_count": true,
+        "invalid_passed": true
+    },
+    "failed_checks": [],
+    "run_id": "airflow-candidate-3b77c38c324f0ca5",
+    "model_name": "candidate",
+    "git_commit": "ab1d4c542881474a9629e510f0188f44a13323c6",
+    "manifest_sha256": "16064ae5992bd0c31b6cf825215da9b6cebb24057f033992dd8747b77ae02e93",
+    "training_sha256": "42bc9ae6a5ff80650beb29f4a5699fe22ca4f0eee69ff89d1b9dc823b09212b6",
+    "metrics_sha256": "65ac2e858e613dbbbe97d14b4282967be63324e75f5605f3c65111c48b6d78c5",
+    "predictions_sha256": "1e9dbcf3ea1d8a11d33b5b10fb0fe7c37ac030b56a359249404d542d50b2c750",
+    "gate_sha256": "190416fdb4c5bde7b9117ac498daada62e6121fd8d34a4b34fdcca737e61c650",
+    "eval_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+    "mlflow_run_id": "8438f49c13454256a17fda71095a4f06",
+    "mlflow_sha256": "6b8e92788cffad8fd9dc5bc09b795c5f0f40135aa25fd95d8f5ba71c6fe5cf76"
+}

@@ -1,0 +1,4 @@
+{"request_id": "563b4722c61e44abab78df559dbf5490", "endpoint": "/predict", "model_version": "3", "status": 200, "duration_ms": 2.39, "input_length": 76, "body_bytes": 110, "category": "source", "error": null, "exception_type": null}
+{"request_id": "3fd6acda6aee4019b15b1e5b5b0c4db7", "endpoint": "/predict", "model_version": "3", "status": 200, "duration_ms": 1.7, "input_length": 86, "body_bytes": 163, "category": "data_quality", "error": null, "exception_type": null}
+{"request_id": "2a4b976c7b4e479ba543ae88d1c62508", "endpoint": "/predict", "model_version": "3", "status": 200, "duration_ms": 1.53, "input_length": 81, "body_bytes": 126, "category": "execution", "error": null, "exception_type": null}
+{"request_id": "bddd13f4edd24b98adac4d64d1655db3", "endpoint": "/predict", "model_version": "3", "status": 200, "duration_ms": 1.72, "input_length": 72, "body_bytes": 116, "category": "storage", "error": null, "exception_type": null}

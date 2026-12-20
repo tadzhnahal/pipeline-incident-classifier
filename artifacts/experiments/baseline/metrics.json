@@ -1,0 +1,86 @@
+{
+    "macro_f1": 0.8785714285714286,
+    "accuracy": 0.875,
+    "valid_count": 16,
+    "valid_processed": 16,
+    "invalid_count": 4,
+    "invalid_passed": 4,
+    "classification_report": {
+        "source": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+        },
+        "data_quality": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+        },
+        "execution": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+        },
+        "storage": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 4.0
+        },
+        "accuracy": 0.875,
+        "macro avg": {
+            "precision": 0.9166666666666666,
+            "recall": 0.875,
+            "f1-score": 0.8785714285714286,
+            "support": 16.0
+        },
+        "weighted avg": {
+            "precision": 0.9166666666666666,
+            "recall": 0.875,
+            "f1-score": 0.8785714285714286,
+            "support": 16.0
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "source",
+            "data_quality",
+            "execution",
+            "storage"
+        ],
+        "values": [
+            [
+                3,
+                0,
+                0,
+                1
+            ],
+            [
+                0,
+                3,
+                0,
+                1
+            ],
+            [
+                0,
+                0,
+                4,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                4
+            ]
+        ]
+    },
+    "dataset": "eval",
+    "model_name": "baseline",
+    "dataset_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+    "training_sha256": "8eb02337bef1194f6091357935315c6f371b182fe71cae42c6266f30ad18f085",
+    "predictions_sha256": "7537be6bbf32db609e9ccfcd46592ce5a6c0e4d2b3bcd92150adcd953232282f"
+}

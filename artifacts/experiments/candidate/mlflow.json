@@ -1,0 +1,16 @@
+{
+    "tracking_uri": "http://127.0.0.1:5000",
+    "experiment_id": "1",
+    "experiment_name": "pipeline-incident-classifier",
+    "run_id": "fb0bd84cd70a4d9b9f5fa80c4d6aa219",
+    "model_uri": "runs:/fb0bd84cd70a4d9b9f5fa80c4d6aa219/model",
+    "commands": {
+        "prepare": "python -m src.prepare --train data/train.csv --dev data/dev.csv --eval-file eval/cases.jsonl --gate configs/quality_gate.json --run-dir runs/candidate-20261219-151248",
+        "train": "python -m src.train --run-dir runs/candidate-20261219-151248 --model candidate",
+        "evaluate": "python -m src.evaluate --run-dir runs/candidate-20261219-151248 --dataset eval",
+        "track": "python -m src.track --run-dir runs/candidate-20261219-151248 --dataset eval",
+        "validate": "python -m src.validate --run-dir runs/candidate-20261219-151248"
+    },
+    "training_sha256": "63e52998aba52063fcda9492907816fb81b17b2bd06beba41ebfd98131df0b35",
+    "metrics_sha256": "72d874ed0023b18e75f7f8e4edc567c393949ac66b4188d746df4eb46e93d205"
+}

@@ -1,0 +1,46 @@
+[
+    {
+        "scenario": "success",
+        "status": "success"
+    },
+    {
+        "scenario": "source",
+        "status": "failed",
+        "incident": "Чтение данных из исходного CSV: FileNotFoundError: No such file or directory",
+        "expected_category": "source",
+        "predicted_category": "source",
+        "model_version": "3",
+        "request_id": "563b4722c61e44abab78df559dbf5490",
+        "correct": true
+    },
+    {
+        "scenario": "data_quality",
+        "status": "failed",
+        "incident": "Проверка качества данных заказов: ValueError: Обнаружены дубли идентификаторов заказов",
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "model_version": "3",
+        "request_id": "3fd6acda6aee4019b15b1e5b5b0c4db7",
+        "correct": true
+    },
+    {
+        "scenario": "execution",
+        "status": "failed",
+        "incident": "Выполнение пакетной обработки заказов: ValueError: range() arg 3 must not be zero",
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "model_version": "3",
+        "request_id": "2a4b976c7b4e479ba543ae88d1c62508",
+        "correct": true
+    },
+    {
+        "scenario": "storage",
+        "status": "failed",
+        "incident": "Запись результата в целевое хранилище: IsADirectoryError: Is a directory",
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "model_version": "3",
+        "request_id": "bddd13f4edd24b98adac4d64d1655db3",
+        "correct": true
+    }
+]

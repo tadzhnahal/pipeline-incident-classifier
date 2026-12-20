@@ -1,0 +1,10 @@
+Health: OK
+Model version: 3
+HTTP 200: OK
+HTTP 422: OK
+HTTP 422: OK
+HTTP 422: OK
+HTTP 422: OK
+HTTP 413: OK
+Invalid JSON: OK
+Smoke test passed

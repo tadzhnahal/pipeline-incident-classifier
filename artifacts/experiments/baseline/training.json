@@ -1,0 +1,43 @@
+{
+    "model_name": "baseline",
+    "params": {
+        "memory": null,
+        "transform_input": [
+            "X_val"
+        ],
+        "verbose": false,
+        "vectorizer__analyzer": "word",
+        "vectorizer__binary": false,
+        "vectorizer__decode_error": "strict",
+        "vectorizer__encoding": "utf-8",
+        "vectorizer__input": "content",
+        "vectorizer__lowercase": true,
+        "vectorizer__max_df": 1.0,
+        "vectorizer__max_features": null,
+        "vectorizer__min_df": 1,
+        "vectorizer__ngram_range": [
+            1,
+            1
+        ],
+        "vectorizer__preprocessor": null,
+        "vectorizer__stop_words": null,
+        "vectorizer__strip_accents": null,
+        "vectorizer__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "vectorizer__tokenizer": null,
+        "vectorizer__vocabulary": null,
+        "classifier__alpha": 1.0,
+        "classifier__class_prior": null,
+        "classifier__fit_prior": true,
+        "classifier__force_alpha": true
+    },
+    "training_seconds": 0.01777973199932603,
+    "manifest_sha256": "cd2b05d3ee1eb37fe53b4d0e4a54f2f858ce6b0f743c8ee9a55e6b9df36d9cdd",
+    "serialization_format": "skops",
+    "model_hashes": {
+        "MLmodel": "ead63f8c37a8615583afb63310a7467ce794cf485d483f4d7c80c25560158e78",
+        "conda.yaml": "c56d5ba988312c5db9bb1895634ad25cef15c98dddff53a147f1aaca1a4d72e3",
+        "model.skops": "d53b556999815b16c4e5e2f4bfa007110c96753a285398a1cd743d0318cdf3ef",
+        "python_env.yaml": "f2d8b28d88558cbdb9ab576f688e4ec6834b20854c28fefeb9839775810af26f",
+        "requirements.txt": "66f1673567e87f5c97af8329a5b1671b0fe8e7b80860e7da1630fd631da8b933"
+    }
+}

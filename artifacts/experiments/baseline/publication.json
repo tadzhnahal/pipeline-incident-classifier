@@ -1,0 +1,19 @@
+{
+    "run_id": "baseline-20261219-151136",
+    "model_name": "baseline",
+    "git_commit": "f60740fe59baa1465af109c78385cf2d82e05a45",
+    "mlflow_run_id": "0cafd8d348474f0eb0ddaa149b867310",
+    "tracking_uri": "http://127.0.0.1:5000",
+    "registry_model_name": "pipeline-incident-classifier",
+    "registry_version": "1",
+    "registry_uri": "models:/pipeline-incident-classifier/1",
+    "macro_f1": 0.8785714285714286,
+    "validation_sha256": "bd20e405a8ee17b4acf0bce7ef8053aa739d5760976a852b4923c1d9ca9f4e50",
+    "model_hashes": {
+        "MLmodel": "ead63f8c37a8615583afb63310a7467ce794cf485d483f4d7c80c25560158e78",
+        "conda.yaml": "c56d5ba988312c5db9bb1895634ad25cef15c98dddff53a147f1aaca1a4d72e3",
+        "model.skops": "d53b556999815b16c4e5e2f4bfa007110c96753a285398a1cd743d0318cdf3ef",
+        "python_env.yaml": "f2d8b28d88558cbdb9ab576f688e4ec6834b20854c28fefeb9839775810af26f",
+        "requirements.txt": "66f1673567e87f5c97af8329a5b1671b0fe8e7b80860e7da1630fd631da8b933"
+    }
+}

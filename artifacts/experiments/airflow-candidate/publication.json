@@ -1,0 +1,19 @@
+{
+    "run_id": "airflow-candidate-79d9b78d900b07ac",
+    "model_name": "candidate",
+    "git_commit": "ab1d4c542881474a9629e510f0188f44a13323c6",
+    "mlflow_run_id": "24e88104af9f403c9d3a03a69a0974c5",
+    "tracking_uri": "http://127.0.0.1:5000",
+    "registry_model_name": "pipeline-incident-classifier",
+    "registry_version": "3",
+    "registry_uri": "models:/pipeline-incident-classifier/3",
+    "macro_f1": 0.9365079365079365,
+    "validation_sha256": "5c98161573e8eca3caefa7a6d84e9f984491d4605928b592b4e8fa6591c4fe32",
+    "model_hashes": {
+        "MLmodel": "a05c51089925e25ff3fb72d9de323adc28521adf67b72389de90cc95651b0c75",
+        "conda.yaml": "c56d5ba988312c5db9bb1895634ad25cef15c98dddff53a147f1aaca1a4d72e3",
+        "model.skops": "74fae30e1d43d71c333637c4180823d7513150dbec1217846d6b882a45fb91ce",
+        "python_env.yaml": "f2d8b28d88558cbdb9ab576f688e4ec6834b20854c28fefeb9839775810af26f",
+        "requirements.txt": "66f1673567e87f5c97af8329a5b1671b0fe8e7b80860e7da1630fd631da8b933"
+    }
+}

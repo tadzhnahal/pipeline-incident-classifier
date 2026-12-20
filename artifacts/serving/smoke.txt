@@ -1,0 +1,11 @@
+.venv/bin/python -m src.smoke --url "http://127.0.0.1:8000" --version "3"
+Health: OK
+Model version: 3
+HTTP 200: OK
+HTTP 422: OK
+HTTP 422: OK
+HTTP 422: OK
+HTTP 422: OK
+HTTP 413: OK
+Invalid JSON: OK
+Smoke test passed

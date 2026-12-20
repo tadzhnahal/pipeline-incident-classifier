@@ -1,0 +1,1002 @@
+[
+    {
+        "attempt": 1,
+        "case_id": "eval_01",
+        "request_id": "b89ceb969f37499e8c2d507a361bd24a",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 4.8
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_02",
+        "request_id": "14b823790a8c4c4798724a98bb8e6e55",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.94
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_03",
+        "request_id": "ac8794df0c1141c2beb6ce95f8902b65",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.63
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_04",
+        "request_id": "ba1a2d0c6ad544f99e201ddebc3dea12",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.44
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_05",
+        "request_id": "03d6fa881f684008b0c38b27392b05ba",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.38
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_06",
+        "request_id": "6d517e406066431b820fbaf293f2138b",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.53
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_07",
+        "request_id": "84e9db9dc2b9474da1a7331437108726",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "execution",
+        "duration_ms": 2.37
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_08",
+        "request_id": "ab76fb31be5e48c69fe417a5319d3a8e",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.29
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_09",
+        "request_id": "42efd4e87271406995763eb634bd1888",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.39
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_10",
+        "request_id": "b48bb458e0524f52871f73f7d5359864",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.31
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_11",
+        "request_id": "26bbdbcde9a043ea8fa9b7d2e774c5da",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.62
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_12",
+        "request_id": "f0fda39d5bd740b0bac50f0ec1b94a73",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.58
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_13",
+        "request_id": "73e697239dbc4fb58a9e6cb1582b2929",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.43
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_14",
+        "request_id": "e3a1821f948b45629fec242604d0fc0d",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.28
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_15",
+        "request_id": "f39658b369464f13b01d3908c83bd5a3",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.3
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_16",
+        "request_id": "11a6dfbab7de43eb93059bea529e030c",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.39
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_17",
+        "request_id": "d87e0a0d212c4dd3a4b7e6dbac56e3f6",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 1.07
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_18",
+        "request_id": "c9cf66a908044d1e830c1d0bb20c1776",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 1.29
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_19",
+        "request_id": "e1ae3298d7574234919fcb6507390eef",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.95
+    },
+    {
+        "attempt": 1,
+        "case_id": "eval_20",
+        "request_id": "21fad531a3a446f8ad6af644ae471be0",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.97
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_01",
+        "request_id": "1cc4b697d9fd4c2ca3bc635e3a06992b",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.36
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_02",
+        "request_id": "02a9d8bd861e4bda9fda0c12708464b1",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.02
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_03",
+        "request_id": "a124f0840fcb46d288630189fe969089",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 1.93
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_04",
+        "request_id": "8026249b37cf445d81109a58adca9f92",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.18
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_05",
+        "request_id": "3f499dcb1ef64dd6a08232878a672401",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 1.86
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_06",
+        "request_id": "d820316c786746559a97ef092231f2ce",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 1.93
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_07",
+        "request_id": "513b4946e73a47cfa61ea0debaa28a42",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "execution",
+        "duration_ms": 2.05
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_08",
+        "request_id": "99e5b5f61d3b4ec6844677b353384245",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 1.99
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_09",
+        "request_id": "1b4f37e63e6848129950e640392eead8",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 1.95
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_10",
+        "request_id": "c05971dba2954a878539b7dc79f6c566",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 1.96
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_11",
+        "request_id": "7a2bed6b18d146008ae38988f0aedd3b",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.19
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_12",
+        "request_id": "f4b9bef488254e458b89e258ab5987b5",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.14
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_13",
+        "request_id": "09e86d26b2e7428d8f481f8b3e911aaf",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 1.99
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_14",
+        "request_id": "26057a67587b4ba6a62d803dfa88b1cb",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 1.96
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_15",
+        "request_id": "6522135a801d4f32b9ec810577d49ed2",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.58
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_16",
+        "request_id": "5faabff54dea4db9888cde4253b1bb01",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.09
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_17",
+        "request_id": "6cc183fc88ce4e78927d91caf475dec9",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.89
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_18",
+        "request_id": "a6ddff369c9943cdbd902857e733f08b",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.91
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_19",
+        "request_id": "ddb326aebac64b8186b9dd2edebe721a",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.76
+    },
+    {
+        "attempt": 2,
+        "case_id": "eval_20",
+        "request_id": "083ac22b48c5472d821dfe512e820db3",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.76
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_01",
+        "request_id": "43c05f1f5efa4e17b28aea1cb0255731",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 1.99
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_02",
+        "request_id": "08fe1be20fbb42749a9e8e85091807d7",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 1.93
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_03",
+        "request_id": "2f1c98ff866544e99acfd58ce0094483",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 1.92
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_04",
+        "request_id": "76ab70d6038a415ab7456d2ab7242893",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 1.9
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_05",
+        "request_id": "0597f13dc54d4dbf8baceb426f0a883e",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 1.94
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_06",
+        "request_id": "9164d2015f634299a4881fa170f75fab",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 1.95
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_07",
+        "request_id": "04062878a25d403cb236be2913e0587a",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "execution",
+        "duration_ms": 2.07
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_08",
+        "request_id": "03aa4bd64e80435f98facb56d1108acb",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 1.92
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_09",
+        "request_id": "12d855c200ae4652884087223c3cdc94",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 1.95
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_10",
+        "request_id": "ecaf4d8ad30f41fe8d5ec09b0e55580c",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 1.98
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_11",
+        "request_id": "78b637a6ff06480d943aa8c042133f11",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 1.97
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_12",
+        "request_id": "fec2661098dd43118c49e11bf7b8ef59",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 1.98
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_13",
+        "request_id": "d5e37d7b0d564bf8b32740cb8c1fc5dc",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 1.98
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_14",
+        "request_id": "1fa377e8725e4ebc9b803aefacbf135f",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.15
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_15",
+        "request_id": "4de25f41b83243b29e9aa36c665cebe1",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.06
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_16",
+        "request_id": "06b5dbb637624b4c902f557357b93379",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.04
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_17",
+        "request_id": "c6ef904ae79c4c91a0d8d1a809b846b5",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.78
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_18",
+        "request_id": "e87e7a990d964d0ea6ad9a62c6d72386",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.99
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_19",
+        "request_id": "ae0971a238d64d229b73f48f7911c009",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.83
+    },
+    {
+        "attempt": 3,
+        "case_id": "eval_20",
+        "request_id": "adbe7bfd097e414192c8e10994427e57",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.75
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_01",
+        "request_id": "dcdd6b09b388414b8505daffed564351",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 1.98
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_02",
+        "request_id": "3888a990818241fc971c0cdb68ce9478",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.17
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_03",
+        "request_id": "ba50f8b15b5049bfb1dcdfba88325e99",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.08
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_04",
+        "request_id": "113a62afd5c44c16beb5b3c0e02183e3",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.0
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_05",
+        "request_id": "6fe216a325f14332857ab4434be2d610",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.21
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_06",
+        "request_id": "79b40207fe764de69b8a6d91b4394c4c",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.92
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_07",
+        "request_id": "0c56fc4db2e44a4a9e6dd570e915dd58",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "execution",
+        "duration_ms": 2.1
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_08",
+        "request_id": "b2152a0dc5ae414fa4099187effcf2ac",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.39
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_09",
+        "request_id": "7195a3fc0bf1401eb61d646a70bd47a2",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.55
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_10",
+        "request_id": "6a99642a78544f27879368509e540ee6",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.08
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_11",
+        "request_id": "1a752d765ad34bae8f4f7ebf6304111b",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.01
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_12",
+        "request_id": "97f9c7bf0ddd4bf2a3dc6233b87b30bd",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.25
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_13",
+        "request_id": "758fc44ef12746809dd88f5f56b98043",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.08
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_14",
+        "request_id": "fcf0be61ed6541dbbfbb14bc4d69f839",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.0
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_15",
+        "request_id": "8c15fbf6cfd84d86b42568d577f762cd",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.03
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_16",
+        "request_id": "bfa382a3f9ae4f369896665fe2cfd1db",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.21
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_17",
+        "request_id": "cb9c721264784c979379f4930f7ae4c3",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.91
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_18",
+        "request_id": "84cfddb891a0400aa5abd9548fea4ccb",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 1.12
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_19",
+        "request_id": "ce056e9f552244beb882aadbbff91908",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 1.09
+    },
+    {
+        "attempt": 4,
+        "case_id": "eval_20",
+        "request_id": "e62fd52fcb534d7580632e3acc47d29d",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.98
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_01",
+        "request_id": "cc0d018bff5a44d2a4f47c8236b40c18",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.19
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_02",
+        "request_id": "8cb4d731788043d9af0035d3188ff2a3",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.13
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_03",
+        "request_id": "a06ef764ac7d48138929260d1de3e33b",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.25
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_04",
+        "request_id": "d2ed26feae634b07b6c4bc3e458b094f",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "source",
+        "predicted_category": "source",
+        "duration_ms": 2.49
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_05",
+        "request_id": "793f213dc2d0480587b937bbf961d231",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.56
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_06",
+        "request_id": "77e94e1725864de4891914fa6da0f366",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 2.28
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_07",
+        "request_id": "6394bf6d2c0142188ae086d131911773",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "execution",
+        "duration_ms": 2.32
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_08",
+        "request_id": "5686bb5511704f9aae8b97636d02190b",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "data_quality",
+        "predicted_category": "data_quality",
+        "duration_ms": 1.94
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_09",
+        "request_id": "151fb8d601ce43709a9593fc21145112",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 1.95
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_10",
+        "request_id": "21fccbad23b741069003a1715d667259",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.0
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_11",
+        "request_id": "6b9eab659d534f2ca2deab9dabac14bd",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.04
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_12",
+        "request_id": "4d21d46f4fcf4b0984f88e8694fe97fb",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "execution",
+        "predicted_category": "execution",
+        "duration_ms": 2.2
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_13",
+        "request_id": "25d5a6f490cd46bba24fc19c7a49cb83",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 1.95
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_14",
+        "request_id": "0110f1e442f841da87ff4c85b0846ab8",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.63
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_15",
+        "request_id": "7b0ba436e7bc44d0b0b76b3dbd24defe",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 2.13
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_16",
+        "request_id": "2ce1ea5d56a14b0b95dbf3ac5500c9e7",
+        "expected_status": 200,
+        "actual_status": 200,
+        "expected_category": "storage",
+        "predicted_category": "storage",
+        "duration_ms": 1.99
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_17",
+        "request_id": "58ddfea671b24beaa439445ceffd95d9",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.81
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_18",
+        "request_id": "084a7a46ff004deca27a9327d9324d64",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.86
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_19",
+        "request_id": "8a7381a7c142443fbd52ea0be465363b",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.8
+    },
+    {
+        "attempt": 5,
+        "case_id": "eval_20",
+        "request_id": "44a13d07600d4a828698bc925b025290",
+        "expected_status": 422,
+        "actual_status": 422,
+        "expected_category": null,
+        "predicted_category": null,
+        "duration_ms": 0.93
+    }
+]

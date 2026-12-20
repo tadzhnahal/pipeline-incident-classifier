@@ -1,0 +1,26 @@
+{
+    "status": "PASS",
+    "macro_f1": 0.9365079365079365,
+    "min_macro_f1": 0.8,
+    "checks": {
+        "dataset": true,
+        "eval_hash": true,
+        "macro_f1": true,
+        "valid_count": true,
+        "valid_processed": true,
+        "invalid_count": true,
+        "invalid_passed": true
+    },
+    "failed_checks": [],
+    "run_id": "make-candidate-20261220-121221",
+    "model_name": "candidate",
+    "git_commit": "b1b71f78b875184600e60df8997e312e84afb11d",
+    "manifest_sha256": "c5e96244e84713146d3a7c7389af3b88292581bfedde60e98b0d79259cfe807b",
+    "training_sha256": "46ddeda5cd2356a847981dcb7a68c663dcab6baed900b33df23da6d1e9b26ad5",
+    "metrics_sha256": "805ee00a99810d9073713ba38d279534dc85ac947fc1af1764c6f70716abc33e",
+    "predictions_sha256": "1e9dbcf3ea1d8a11d33b5b10fb0fe7c37ac030b56a359249404d542d50b2c750",
+    "gate_sha256": "190416fdb4c5bde7b9117ac498daada62e6121fd8d34a4b34fdcca737e61c650",
+    "eval_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+    "mlflow_run_id": "b6a5238f616640b1924497dd8dcda807",
+    "mlflow_sha256": "7ebe257bac6e3ca9d9f008f471a9e6dd804a4139d6642946c75c891d2299a18f"
+}

@@ -1,0 +1,38 @@
+{
+    "run_id": "baseline-20261219-151136",
+    "git_commit": "f60740fe59baa1465af109c78385cf2d82e05a45",
+    "git_dirty": false,
+    "python_version": "3.12.14",
+    "libraries": {
+        "pandas": "3.1.2",
+        "numpy": "2.5.5",
+        "scikit-learn": "1.10.0",
+        "mlflow": "3.18.2"
+    },
+    "sources": {
+        "train.csv": "data/train.csv",
+        "dev.csv": "data/dev.csv",
+        "cases.jsonl": "eval/cases.jsonl",
+        "quality_gate.json": "configs/quality_gate.json",
+        "requirements.txt": "requirements.txt"
+    },
+    "input_hashes": {
+        "train.csv": "a650ebdea7ddabe1ef23cd6f5e90dea38bc937ce1c486fe2aa8effeea4be38f9",
+        "dev.csv": "20a5cacc91648d8f395983854a3bb860cb4e034aa3b9dd06898c1bd8035d4c5b",
+        "cases.jsonl": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+        "quality_gate.json": "190416fdb4c5bde7b9117ac498daada62e6121fd8d34a4b34fdcca737e61c650",
+        "requirements.txt": "45b3e427be4acd16884a135ebe46ff56edb621a42b82bfa1f6692de10a631794"
+    },
+    "output_hashes": {
+        "train.csv": "a650ebdea7ddabe1ef23cd6f5e90dea38bc937ce1c486fe2aa8effeea4be38f9",
+        "dev.csv": "b48cd115b2a0cef4eb45c157d524327d84a6e54f84d4cb179b517871dc072e65",
+        "cases.jsonl": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+        "quality_gate.json": "190416fdb4c5bde7b9117ac498daada62e6121fd8d34a4b34fdcca737e61c650",
+        "requirements.txt": "45b3e427be4acd16884a135ebe46ff56edb621a42b82bfa1f6692de10a631794"
+    },
+    "counts": {
+        "train": 160,
+        "dev": 40,
+        "eval": 20
+    }
+}

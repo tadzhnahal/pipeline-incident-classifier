@@ -1,0 +1,86 @@
+{
+    "macro_f1": 0.1,
+    "accuracy": 0.25,
+    "valid_count": 16,
+    "valid_processed": 16,
+    "invalid_count": 4,
+    "invalid_passed": 4,
+    "classification_report": {
+        "source": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+        },
+        "data_quality": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1-score": 0.4,
+            "support": 4.0
+        },
+        "execution": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+        },
+        "storage": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+        },
+        "accuracy": 0.25,
+        "macro avg": {
+            "precision": 0.0625,
+            "recall": 0.25,
+            "f1-score": 0.1,
+            "support": 16.0
+        },
+        "weighted avg": {
+            "precision": 0.0625,
+            "recall": 0.25,
+            "f1-score": 0.1,
+            "support": 16.0
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "source",
+            "data_quality",
+            "execution",
+            "storage"
+        ],
+        "values": [
+            [
+                0,
+                4,
+                0,
+                0
+            ],
+            [
+                0,
+                4,
+                0,
+                0
+            ],
+            [
+                0,
+                4,
+                0,
+                0
+            ],
+            [
+                0,
+                4,
+                0,
+                0
+            ]
+        ]
+    },
+    "dataset": "eval",
+    "model_name": "dummy",
+    "dataset_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+    "training_sha256": "9a97b119383f42ca7d2a3ae17d6baca2a632ff62f872af80af4b6fa3668ca5ad",
+    "predictions_sha256": "47fc03eef36c8c8782c6d8c66d84fe234738a7f33dfc2ec7bcd8d6973aac37f3"
+}

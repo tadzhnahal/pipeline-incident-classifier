@@ -1,0 +1,28 @@
+{
+    "status": "FAIL",
+    "macro_f1": 0.1,
+    "min_macro_f1": 0.8,
+    "checks": {
+        "dataset": true,
+        "eval_hash": true,
+        "macro_f1": false,
+        "valid_count": true,
+        "valid_processed": true,
+        "invalid_count": true,
+        "invalid_passed": true
+    },
+    "failed_checks": [
+        "macro_f1"
+    ],
+    "run_id": "dummy-20261219-151354",
+    "model_name": "dummy",
+    "git_commit": "f60740fe59baa1465af109c78385cf2d82e05a45",
+    "manifest_sha256": "b0b4552bf6c1c487e990a5276723e1701fcd469eeddbc9d407b54ef30fa0814a",
+    "training_sha256": "3efa17d6d79bc5b1d7f1aa67cf0102d56d199fad92c8c8faad24301948ec8af0",
+    "metrics_sha256": "ea4194fd500c9551c3e2d7815b64004088d301324deb80efce704de90f46dd23",
+    "predictions_sha256": "47fc03eef36c8c8782c6d8c66d84fe234738a7f33dfc2ec7bcd8d6973aac37f3",
+    "gate_sha256": "190416fdb4c5bde7b9117ac498daada62e6121fd8d34a4b34fdcca737e61c650",
+    "eval_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+    "mlflow_run_id": "2a3f4607ccc647df8f571a3c87b8cecf",
+    "mlflow_sha256": "f3bea2aecfb688bd98303d33ea456de215bd0f79b93fb330b51840af3ec5a831"
+}
