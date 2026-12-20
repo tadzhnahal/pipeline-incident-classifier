@@ -1,0 +1,86 @@
+{
+    "macro_f1": 0.9365079365079365,
+    "accuracy": 0.9375,
+    "valid_count": 16,
+    "valid_processed": 16,
+    "invalid_count": 4,
+    "invalid_passed": 4,
+    "classification_report": {
+        "source": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+        },
+        "data_quality": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+        },
+        "execution": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 4.0
+        },
+        "storage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+        },
+        "accuracy": 0.9375,
+        "macro avg": {
+            "precision": 0.95,
+            "recall": 0.9375,
+            "f1-score": 0.9365079365079365,
+            "support": 16.0
+        },
+        "weighted avg": {
+            "precision": 0.95,
+            "recall": 0.9375,
+            "f1-score": 0.9365079365079365,
+            "support": 16.0
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "source",
+            "data_quality",
+            "execution",
+            "storage"
+        ],
+        "values": [
+            [
+                4,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                3,
+                1,
+                0
+            ],
+            [
+                0,
+                0,
+                4,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                4
+            ]
+        ]
+    },
+    "dataset": "eval",
+    "model_name": "candidate",
+    "dataset_sha256": "bccc922767b9f99f4cc7bff8c913684189d1dba2b2a571fab44b96bbcaf2724f",
+    "training_sha256": "39409f80d6abd64849bece164f0b31971aefc3bc4bff5619225790f482c953a8",
+    "predictions_sha256": "1e9dbcf3ea1d8a11d33b5b10fb0fe7c37ac030b56a359249404d542d50b2c750"
+}
