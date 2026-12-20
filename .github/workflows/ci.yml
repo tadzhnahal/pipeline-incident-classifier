@@ -1,0 +1,75 @@
+name: ML lifecycle checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Evaluate model
+        env:
+          MLFLOW_TRACKING_URI: http://127.0.0.1:5000
+        run: |
+          mkdir -p mlruns mlartifacts
+
+          mlflow server \
+            --backend-store-uri "sqlite:///$PWD/mlruns/mlflow.db" \
+            --artifacts-destination "$PWD/mlartifacts" \
+            --serve-artifacts \
+            --host 127.0.0.1 \
+            --port 5000 > "$RUNNER_TEMP/mlflow.log" 2>&1 &
+
+          MLFLOW_PID=$!
+          trap 'kill "$MLFLOW_PID" 2>/dev/null || true' EXIT
+
+          curl --retry 30 --retry-all-errors --retry-delay 1 \
+            -fsS http://127.0.0.1:5000/health
+
+          RUN_DIR="runs/ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          python -m src.prepare --run-dir "$RUN_DIR"
+          python -m src.train --run-dir "$RUN_DIR" --model candidate
+          python -m src.evaluate --run-dir "$RUN_DIR" --dataset eval
+          python -m src.track --run-dir "$RUN_DIR" --dataset eval
+          python -m src.validate --run-dir "$RUN_DIR"
+
+      - name: Save evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evaluation-reports
+          path: |
+            runs/ci-*/manifest.json
+            runs/ci-*/training.json
+            runs/ci-*/metrics.json
+            runs/ci-*/predictions.csv
+            runs/ci-*/validation.json
+            runs/ci-*/mlflow.json
+          if-no-files-found: warn
