@@ -86,6 +86,22 @@ class PredictionResponse(BaseModel):
     request_id: str
 
 
+class HealthResponse(BaseModel):
+    status: str
+
+
+class VersionResponse(BaseModel):
+    model: str
+    model_version: str
+    git_commit: str
+    mlflow_run_id: str
+
+
+class ErrorResponse(BaseModel):
+    detail: str
+    request_id: str
+
+
 @app.middleware("http")
 async def log_request(request, call_next):
     started = time.perf_counter()
@@ -151,12 +167,12 @@ async def invalid_request(request, exc):
     return error_response(request, 422, detail)
 
 
-@app.get("/health")
+@app.get("/health", response_model=HealthResponse)
 def health():
     return {"status": "ok"}
 
 
-@app.get("/version")
+@app.get("/version", response_model=VersionResponse)
 def version():
     release = app.state.release
 
@@ -168,7 +184,11 @@ def version():
     }
 
 
-@app.post("/predict", response_model=PredictionResponse)
+@app.post("/predict", response_model=PredictionResponse, responses={
+    413: {"model": ErrorResponse, "description": "Превышен размер запроса"},
+    422: {"model": ErrorResponse, "description": "Некорректный ввод"},
+    500: {"model": ErrorResponse, "description": "Ошибка классификации"}
+})
 def predict(data: PredictionRequest, request: Request):
     request.state.input_length = len(data.text)
 

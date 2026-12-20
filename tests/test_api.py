@@ -114,3 +114,11 @@ def test_request_log(client, capsys):
     assert log["category"] == "source"
     assert log["duration_ms"] >= 0
     assert "Test incident" not in output
+
+
+def test_openapi_responses():
+    responses = app.openapi()["paths"]["/predict"]["post"]["responses"]
+
+    for status in ["413", "422", "500"]:
+        schema = responses[status]["content"]["application/json"]["schema"]
+        assert schema["$ref"].endswith("/ErrorResponse")
