@@ -27,4 +27,5 @@ def test_reproduction_commands():
     assert "--model candidate" in commands["train"]
     assert "--dataset eval" in commands["evaluate"]
     assert "src.validate" in commands["validate"]
+    assert "src.publish" in commands["publish"]
     assert "--allow-dirty" not in commands["train"]

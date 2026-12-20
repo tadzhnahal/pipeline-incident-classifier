@@ -30,6 +30,7 @@ def reproduction_commands(run_dir, manifest, model_name, dataset, allow_dirty=Fa
 
     if dataset == "eval":
         commands["validate"] = ["python", "-m", "src.validate", "--run-dir", run_dir]
+        commands["publish"] = ["python", "-m", "src.publish", "--run-dir", run_dir]
 
     if allow_dirty:
         for name in ["train", "evaluate", "track"]:

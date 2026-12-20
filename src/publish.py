@@ -205,15 +205,15 @@ def publish_run(run_dir, releases_dir="releases"):
         "model_hashes": training["model_hashes"]
     }
 
-    if output.exists():
-        if read_json(output) != result:
-            raise ValueError("Publication metadata mismatch")
-    else:
+    if output.exists() and read_json(output) != result:
+        raise ValueError("Publication metadata mismatch")
+
+    export_release(run_dir, result, releases_dir)
+
+    if not output.exists():
         temporary = output.with_suffix(".tmp")
         write_json(temporary, result)
         temporary.replace(output)
-
-    export_release(run_dir, result, releases_dir)
     return result
 
 
