@@ -135,7 +135,7 @@ serve: check-version
 	exit 1
 
 smoke: check-version
-	$(PYTHON) -m src.smoke --url "$(API_URL)" --version "$(VERSION)"
+	$(PYTHON) tests/smoke.py --url "$(API_URL)" --version "$(VERSION)"
 
 demo: check-version
 	$(PYTHON) examples/etl_demo.py \
